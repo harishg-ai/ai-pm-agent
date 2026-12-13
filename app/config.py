@@ -6,6 +6,10 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
+# values pasted into a hosting dashboard often carry a stray newline or space, which silently breaks API sign-ins
+for _k, _v in list(os.environ.items()):
+    if _v != _v.strip():
+        os.environ[_k] = _v.strip()
 
 
 def _f(name: str, default: float) -> float:

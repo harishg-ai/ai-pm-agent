@@ -32,6 +32,9 @@ if __name__ == "__main__":
     if len(password) < 10:
         sys.exit("Set DEMO_PASSWORD (10+ characters): the shared sign-in for the hosted demo")
     seed_local(password)
+    # lengths only, never values: makes a mis-pasted secret visible in the host's logs
+    print("boot: config lengths", {k: len(os.getenv(k, "")) for k in
+          ("JIRA_BASE_URL", "JIRA_EMAIL", "JIRA_API_TOKEN", "JIRA_PROJECT_KEY", "GITHUB_TOKEN", "LLM_API_KEY")})
     if settings.jira_base_url:
         try:
             asyncio.run(link_pm_to_jira())
