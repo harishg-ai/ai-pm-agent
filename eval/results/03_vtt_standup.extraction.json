@@ -1,0 +1,48 @@
+{
+  "summary": "During the standup, Sam reported that the export feature is complete and was merged on Friday. Alex shared that work on the email notifications service began this morning, with an initial version expected by Wednesday. Priya kept the meeting brief, concluding after the updates.",
+  "summary_lines": [
+    2,
+    3,
+    4
+  ],
+  "decisions": [],
+  "action_items": [
+    {
+      "description": "Deliver a first version of the email notifications service",
+      "owner_name": "Alex Kim",
+      "due_phrase": "by Wednesday",
+      "existing_issue_key": "CPR-4",
+      "source_lines": [
+        3
+      ]
+    }
+  ],
+  "raid": [],
+  "change_requests": [],
+  "status_updates": [
+    {
+      "statement": "The export feature is complete and got merged on Friday.",
+      "issue_key": "CPR-8",
+      "alternative_keys": [
+        "CPR-9"
+      ],
+      "proposed_status": "Done",
+      "match_confidence": 0.95,
+      "reasoning": "Sam noted the export was merged on Friday, matching CPR-8 ('CSV export of order reports') which has merged PR #18.",
+      "source_lines": [
+        2
+      ]
+    },
+    {
+      "statement": "Picked up the email notifications service this morning.",
+      "issue_key": "CPR-4",
+      "alternative_keys": [],
+      "proposed_status": "In Progress",
+      "match_confidence": 0.95,
+      "reasoning": "Alex directly referenced picking up the email notifications service, which aligns with CPR-4.",
+      "source_lines": [
+        3
+      ]
+    }
+  ]
+}

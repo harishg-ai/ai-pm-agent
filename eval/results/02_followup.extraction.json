@@ -1,0 +1,129 @@
+{
+  "summary": "The team reviewed key workstreams for the Customer Portal. Sam Lee confirmed receipt of the legacy CRM export and started the customer data import, resolving the open dependency. Alex Kim noted password reset is completed, while search API work is blocked waiting for an infrastructure read replica. Dashboard mockups were submitted to Jordan Blake for review, and the internal launch date was rescheduled to January 12th.",
+  "summary_lines": [
+    2,
+    4,
+    6,
+    9,
+    10,
+    14
+  ],
+  "decisions": [
+    {
+      "text": "Move the internal launch to January 12th so customer record migration can finish first.",
+      "source_lines": [
+        14,
+        15
+      ]
+    }
+  ],
+  "action_items": [
+    {
+      "description": "Raise a ticket with the infrastructure team for the read replica",
+      "owner_name": "Alex Kim",
+      "due_phrase": "this afternoon",
+      "existing_issue_key": null,
+      "source_lines": [
+        7,
+        8
+      ]
+    },
+    {
+      "description": "Send feedback comments on the dashboard mockups",
+      "owner_name": "Jordan Blake",
+      "due_phrase": "by Thursday",
+      "existing_issue_key": "CPR-3",
+      "source_lines": [
+        9,
+        10
+      ]
+    }
+  ],
+  "raid": [
+    {
+      "type": "dependency",
+      "title": "Legacy CRM vendor export file delivery",
+      "description": "Vendor sent the export file on Monday, resolving the dependency.",
+      "severity": "high",
+      "owner_name": null,
+      "update_of_existing_id": 1,
+      "proposed_status": "closed",
+      "source_lines": [
+        2,
+        3
+      ]
+    },
+    {
+      "type": "issue",
+      "title": "Search blocked by unprovisioned read replica",
+      "description": "Search is blocked because the infrastructure team has not provisioned the required read replica.",
+      "severity": "high",
+      "owner_name": "Alex Kim",
+      "update_of_existing_id": null,
+      "proposed_status": "open",
+      "source_lines": [
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "change_requests": [
+    {
+      "request": "Dark mode support for the customer dashboard",
+      "quote": "Could the dashboard also have a dark mode? A couple of customers mentioned it.",
+      "impact": "unknown",
+      "source_lines": [
+        12,
+        13
+      ]
+    }
+  ],
+  "status_updates": [
+    {
+      "statement": "The legacy CRM export file was received and customer record import has begun.",
+      "issue_key": "CPR-5",
+      "alternative_keys": [],
+      "proposed_status": "In Progress",
+      "match_confidence": 0.95,
+      "reasoning": "Sam confirmed starting the import of records from the CRM export.",
+      "source_lines": [
+        2
+      ]
+    },
+    {
+      "statement": "Password reset PR was approved and merged, completing the work.",
+      "issue_key": "CPR-2",
+      "alternative_keys": [],
+      "proposed_status": "Done",
+      "match_confidence": 1.0,
+      "reasoning": "Alex reported password reset was approved and merged, which aligns with CPR-2 PR #12.",
+      "source_lines": [
+        4
+      ]
+    },
+    {
+      "statement": "Search API work is blocked waiting for infrastructure to provision a read replica.",
+      "issue_key": "CPR-7",
+      "alternative_keys": [],
+      "proposed_status": "Blocked",
+      "match_confidence": 0.95,
+      "reasoning": "Alex explicitly stated search is blocked pending an infrastructure read replica.",
+      "source_lines": [
+        6
+      ]
+    },
+    {
+      "statement": "Dashboard mockups have been shared with Jordan for feedback.",
+      "issue_key": "CPR-3",
+      "alternative_keys": [],
+      "proposed_status": "In Review",
+      "match_confidence": 0.9,
+      "reasoning": "Maria reported dashboard mockups are with Jordan awaiting review comments.",
+      "source_lines": [
+        9,
+        10
+      ]
+    }
+  ]
+}

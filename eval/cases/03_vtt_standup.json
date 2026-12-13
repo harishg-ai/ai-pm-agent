@@ -1,0 +1,33 @@
+{
+  "name": "Teams VTT stand-up: ambiguous match, nothing actionable from small talk",
+  "meeting": {"title": "Customer Portal - standup", "started_at": "2026-12-14T09:30:00Z"},
+  "scope": "Single sign-on login (OAuth) for customers\nPassword reset flow\nCustomer dashboard redesign\nEmail notifications service\nMigration of customer records from the legacy CRM\nSearch API for orders\nCSV export of order reports",
+  "members": [
+    {"name": "Priya Shah", "role": "pm", "aliases": "Priya"},
+    {"name": "Sam Lee", "role": "member", "aliases": "Sam"},
+    {"name": "Alex Kim", "role": "member", "aliases": "Alex"}
+  ],
+  "jira": [
+    {"key": "CPR-4", "summary": "Email notifications service", "status": "To Do", "status_category": "new"},
+    {"key": "CPR-8", "summary": "CSV export of order reports", "status": "To Do", "status_category": "new"},
+    {"key": "CPR-9", "summary": "PDF export of invoices", "status": "To Do", "status_category": "new"}
+  ],
+  "github": [
+    {"kind": "pr", "ref": "#18", "title": "CPR-8 order report csv export", "state": "merged"}
+  ],
+  "format": "vtt",
+  "transcript": "WEBVTT\n\n00:00:01.000 --> 00:00:04.000\n<v Priya Shah>Morning. How was everyone's weekend?</v>\n\n00:00:04.500 --> 00:00:08.000\n<v Sam Lee>Good, went hiking. Anyway, the export thing is done,</v>\n\n00:00:08.000 --> 00:00:11.000\n<v Sam Lee>it got merged on Friday.</v>\n\n00:00:11.500 --> 00:00:16.000\n<v Alex Kim>I picked up the email notifications service this morning. I'll have a first version by Wednesday.</v>\n\n00:00:16.500 --> 00:00:20.000\n<v Priya Shah>Great. Let's keep it short today. Thanks both.</v>\n",
+  "expected": {
+    "action_items": [
+      {"keywords": ["email"], "owner": "Alex Kim", "due": "2026-12-16"}
+    ],
+    "decisions": [],
+    "change_requests": [],
+    "raid": [],
+    "status_updates": [
+      {"key": "CPR-8", "status": "Done"},
+      {"key": "CPR-4", "status": "In Progress"}
+    ],
+    "not_change_requests": ["export", "email"]
+  }
+}

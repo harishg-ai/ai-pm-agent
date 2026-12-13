@@ -1,0 +1,27 @@
+[project]
+name = "ai-pm-agent"
+version = "0.1.0"
+description = "AI Project Manager Agent: meeting transcripts -> reviewed drafts -> approved Jira updates, via MCP connectors"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.20.0",
+    "dateparser>=1.5.1",
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "mcp>=2.3.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

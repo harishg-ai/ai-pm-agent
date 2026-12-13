@@ -1,0 +1,134 @@
+{
+  "summary": "The team reviewed sprint progress, noting that OAuth login is complete on staging and the password reset PR is awaiting review. Dashboard redesign work is underway, while the legacy CRM migration is at risk due to a pending vendor export file. Jordan Blake raised a scope addition for customer invoices, which was logged as a change request. The team decided to roll out the portal to internal users before customer launch, and Alex Kim was tasked with writing the accessibility test plan.",
+  "summary_lines": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    16,
+    19,
+    20
+  ],
+  "decisions": [
+    {
+      "text": "Launch the portal to internal users first before making it available to external customers.",
+      "source_lines": [
+        16,
+        17,
+        18
+      ]
+    }
+  ],
+  "action_items": [
+    {
+      "description": "Chase the vendor to get a delivery date for the CRM export file",
+      "owner_name": "Sam Lee",
+      "due_phrase": "today",
+      "existing_issue_key": "CPR-5",
+      "source_lines": [
+        9,
+        10
+      ]
+    },
+    {
+      "description": "Complete and present first mockups for the dashboard redesign",
+      "owner_name": "Maria Garcia",
+      "due_phrase": "by Friday",
+      "existing_issue_key": "CPR-3",
+      "source_lines": [
+        6
+      ]
+    },
+    {
+      "description": "Write up the accessibility test plan",
+      "owner_name": "Alex Kim",
+      "due_phrase": "by the end of next week",
+      "existing_issue_key": "CPR-6",
+      "source_lines": [
+        19,
+        20
+      ]
+    }
+  ],
+  "raid": [
+    {
+      "type": "risk",
+      "title": "Vendor CRM export delay threatens migration timeline",
+      "description": "The vendor has not yet sent the CRM export file. If it does not arrive by next Wednesday, customer migration cannot be completed this month.",
+      "severity": "high",
+      "owner_name": "Sam Lee",
+      "update_of_existing_id": null,
+      "proposed_status": "open",
+      "source_lines": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "type": "assumption",
+      "title": "Email provider message volume capacity",
+      "description": "Assuming the email provider can handle ten thousand messages a day without limits having been verified.",
+      "severity": "medium",
+      "owner_name": null,
+      "update_of_existing_id": null,
+      "proposed_status": "open",
+      "source_lines": [
+        14,
+        15
+      ]
+    }
+  ],
+  "change_requests": [
+    {
+      "request": "Add an invoices page to allow customers to view invoices in the portal",
+      "quote": "Could we add an invoices page?",
+      "impact": "unknown",
+      "source_lines": [
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "status_updates": [
+    {
+      "statement": "Login API is complete with OAuth PR merged and working on staging",
+      "issue_key": "CPR-1",
+      "alternative_keys": [],
+      "proposed_status": "Done",
+      "match_confidence": 1.0,
+      "reasoning": "Sam stated login API is done and the OAuth PR was merged yesterday; CPR-1 corresponds to OAuth login with merged PR #11.",
+      "source_lines": [
+        2
+      ]
+    },
+    {
+      "statement": "Password reset flow is done and pending pull request review approval",
+      "issue_key": "CPR-2",
+      "alternative_keys": [],
+      "proposed_status": "In Review",
+      "match_confidence": 1.0,
+      "reasoning": "Alex reported password reset is done and awaiting PR approval; CPR-2 tracks password reset with open PR #12.",
+      "source_lines": [
+        4
+      ]
+    },
+    {
+      "statement": "Dashboard redesign commenced on Monday with initial mockups expected by Friday",
+      "issue_key": "CPR-3",
+      "alternative_keys": [],
+      "proposed_status": "In Progress",
+      "match_confidence": 1.0,
+      "reasoning": "Maria reported starting work on the dashboard redesign, which directly matches CPR-3.",
+      "source_lines": [
+        6
+      ]
+    }
+  ]
+}

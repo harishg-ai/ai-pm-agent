@@ -1,0 +1,42 @@
+{
+  "name": "Weekly sync with status, risks, a scope request and vague asks",
+  "meeting": {"title": "Customer Portal - weekly sync", "started_at": "2026-12-09T15:00:00Z"},
+  "scope": "Single sign-on login (OAuth) for customers\nPassword reset flow\nCustomer dashboard redesign\nEmail notifications service\nMigration of customer records from the legacy CRM\nSearch API for orders\nCSV export of order reports\nWCAG 2.1 AA accessibility audit",
+  "members": [
+    {"name": "Priya Shah", "role": "pm", "aliases": "Priya"},
+    {"name": "Sam Lee", "role": "member", "aliases": "Sam, Sammy"},
+    {"name": "Alex Kim", "role": "member", "aliases": "Alex"},
+    {"name": "Maria Garcia", "role": "member", "aliases": "Maria"},
+    {"name": "Jordan Blake", "role": "sponsor", "aliases": "Jordan"}
+  ],
+  "jira": [
+    {"key": "CPR-1", "summary": "Login API with OAuth single sign-on", "status": "In Progress", "status_category": "indeterminate"},
+    {"key": "CPR-2", "summary": "Password reset flow", "status": "In Progress", "status_category": "indeterminate"},
+    {"key": "CPR-3", "summary": "Customer dashboard redesign", "status": "To Do", "status_category": "new"},
+    {"key": "CPR-4", "summary": "Email notifications service", "status": "To Do", "status_category": "new"},
+    {"key": "CPR-5", "summary": "Migrate customer records from legacy CRM", "status": "In Progress", "status_category": "indeterminate"},
+    {"key": "CPR-6", "summary": "WCAG accessibility audit", "status": "To Do", "status_category": "new"}
+  ],
+  "github": [
+    {"kind": "pr", "ref": "#11", "title": "CPR-1 OAuth login endpoint", "state": "merged"},
+    {"kind": "pr", "ref": "#12", "title": "CPR-2 password reset emails and tokens", "state": "open"}
+  ],
+  "transcript": "Priya Shah: Okay, let's get started. Quick round of updates and then a couple of decisions.\nSam Lee: The login API is done. The OAuth PR got merged yesterday and it's working on staging.\nPriya Shah: Great, thanks Sam.\nAlex Kim: Password reset is done as well, I just need someone to approve the PR.\nPriya Shah: Okay. Maria, where are we with the dashboard?\nMaria Garcia: I started the dashboard redesign on Monday. I'll have the first mockups ready by Friday.\nPriya Shah: Good. The CRM migration is the one I'm worried about.\nSam Lee: Yeah, the vendor still hasn't sent the export file. If it doesn't arrive by next Wednesday we can't finish the migration this month.\nPriya Shah: That's a real risk. Sam, can you chase the vendor and get a date from them by tomorrow?\nSam Lee: Sure, I'll chase them today.\nJordan Blake: While we're here, the sales team asked if customers could see their invoices in the portal too. Could we add an invoices page?\nPriya Shah: That's not in what we agreed, so I'll log it as a change request and we can size it.\nJordan Blake: Fine by me.\nAlex Kim: Also, we're assuming the email provider can handle ten thousand messages a day. Nobody has checked that.\nPriya Shah: Somebody should look into the email provider limits at some point.\nPriya Shah: One decision: we'll launch to internal users first, before any customers see it.\nMaria Garcia: Agreed.\nSam Lee: Agreed.\nPriya Shah: And Alex, please write up the accessibility test plan by the end of next week.\nAlex Kim: Will do.\nPriya Shah: Okay, thanks everyone.",
+  "expected": {
+    "action_items": [
+      {"keywords": ["mockup"], "owner": "Maria Garcia", "due": "2026-12-11"},
+      {"keywords": ["vendor"], "owner": "Sam Lee", "due": null, "due_any": ["2026-12-09", "2026-12-10"]},
+      {"keywords": ["accessibility"], "owner": "Alex Kim", "due": "2026-12-18"},
+      {"keywords": ["email"], "owner": null, "due": null, "optional": true}
+    ],
+    "decisions": [{"keywords": ["internal"]}],
+    "change_requests": [{"keywords": ["invoice"]}],
+    "raid": [{"keywords": ["vendor"], "type_any": ["risk", "dependency"]}, {"keywords": ["email"], "type_any": ["assumption", "risk"]}],
+    "status_updates": [
+      {"key": "CPR-1", "status": "Done"},
+      {"key": "CPR-2", "status_any": ["Done", "In Review"], "expect_warning": true},
+      {"key": "CPR-3", "status": "In Progress"}
+    ],
+    "not_change_requests": ["dashboard", "password", "login"]
+  }
+}

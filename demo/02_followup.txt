@@ -1,0 +1,16 @@
+Priya Shah: Morning all. Let's start with the CRM export.
+Sam Lee: Good news, the vendor sent the export file on Monday, so that dependency is resolved. I've started the import.
+Priya Shah: Excellent, I'll close that one out.
+Alex Kim: Password reset got approved and merged, so that's finished now.
+Priya Shah: Nice. What about search?
+Alex Kim: Search is blocked. We need the read replica from the infrastructure team and they haven't provisioned it.
+Priya Shah: Okay, that's an issue then. Who owns the conversation with infrastructure?
+Alex Kim: I can raise a ticket with them this afternoon.
+Maria Garcia: The dashboard mockups are with Jordan for feedback.
+Jordan Blake: I'll send my comments on the mockups by Thursday.
+Priya Shah: Thanks. We also need to update the training material for the support team at some point.
+Maria Garcia: Could the dashboard also have a dark mode? A couple of customers mentioned it.
+Priya Shah: Let's capture it as a request, it wasn't part of the original plan.
+Priya Shah: Decision: we're moving the internal launch to January 12th so the migration can finish first.
+Sam Lee: That works.
+Priya Shah: Thanks everyone.

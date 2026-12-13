@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.db*
+data/uploads/
+.pytest_cache/
+data/seed-credentials.txt

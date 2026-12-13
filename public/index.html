@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PM Agent</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="login" class="login hidden">
+    <form id="login-form" class="card login-card">
+      <h1>PM Agent</h1>
+      <p class="muted">Meeting notes in, approved Jira updates out.</p>
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">Sign in</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand">PM Agent</div>
+      <select id="project-select" aria-label="Project"></select>
+      <nav id="tabs" class="tabs"></nav>
+      <div class="spacer"></div>
+      <button id="bell" class="ghost" title="Notifications">Notifications <span id="unread" class="badge hidden"></span></button>
+      <span id="who" class="muted"></span>
+      <button id="logout" class="ghost">Sign out</button>
+    </header>
+    <div id="notif-panel" class="notif-panel hidden"></div>
+    <main id="view"></main>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

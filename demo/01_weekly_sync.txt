@@ -1,0 +1,21 @@
+Priya Shah: Okay, let's get started. Quick round of updates and then a couple of decisions.
+Sam Lee: The login API is done. The OAuth PR got merged yesterday and it's working on staging.
+Priya Shah: Great, thanks Sam.
+Alex Kim: Password reset is done as well, I just need someone to approve the PR.
+Priya Shah: Okay. Maria, where are we with the dashboard?
+Maria Garcia: I started the dashboard redesign on Monday. I'll have the first mockups ready by Friday.
+Priya Shah: Good. The CRM migration is the one I'm worried about.
+Sam Lee: Yeah, the vendor still hasn't sent the export file. If it doesn't arrive by next Wednesday we can't finish the migration this month.
+Priya Shah: That's a real risk. Sam, can you chase the vendor and get a date from them by tomorrow?
+Sam Lee: Sure, I'll chase them today.
+Jordan Blake: While we're here, the sales team asked if customers could see their invoices in the portal too. Could we add an invoices page?
+Priya Shah: That's not in what we agreed, so I'll log it as a change request and we can size it.
+Jordan Blake: Fine by me.
+Alex Kim: Also, we're assuming the email provider can handle ten thousand messages a day. Nobody has checked that.
+Priya Shah: Somebody should look into the email provider limits at some point.
+Priya Shah: One decision: we'll launch to internal users first, before any customers see it.
+Maria Garcia: Agreed.
+Sam Lee: Agreed.
+Priya Shah: And Alex, please write up the accessibility test plan by the end of next week.
+Alex Kim: Will do.
+Priya Shah: Okay, thanks everyone.

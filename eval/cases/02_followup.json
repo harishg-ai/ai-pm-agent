@@ -1,0 +1,41 @@
+{
+  "name": "Follow-up: updates to an existing risk, blocked work, no-owner asks",
+  "meeting": {"title": "Customer Portal - weekly sync", "started_at": "2026-12-16T15:00:00Z"},
+  "scope": "Single sign-on login (OAuth) for customers\nPassword reset flow\nCustomer dashboard redesign\nEmail notifications service\nMigration of customer records from the legacy CRM\nSearch API for orders\nCSV export of order reports\nWCAG 2.1 AA accessibility audit",
+  "members": [
+    {"name": "Priya Shah", "role": "pm", "aliases": "Priya"},
+    {"name": "Sam Lee", "role": "member", "aliases": "Sam"},
+    {"name": "Alex Kim", "role": "member", "aliases": "Alex"},
+    {"name": "Maria Garcia", "role": "member", "aliases": "Maria"},
+    {"name": "Jordan Blake", "role": "sponsor", "aliases": "Jordan"}
+  ],
+  "jira": [
+    {"key": "CPR-1", "summary": "Login API with OAuth single sign-on", "status": "Done", "status_category": "done"},
+    {"key": "CPR-2", "summary": "Password reset flow", "status": "In Progress", "status_category": "indeterminate"},
+    {"key": "CPR-3", "summary": "Customer dashboard redesign", "status": "In Progress", "status_category": "indeterminate"},
+    {"key": "CPR-4", "summary": "Email notifications service", "status": "To Do", "status_category": "new"},
+    {"key": "CPR-5", "summary": "Migrate customer records from legacy CRM", "status": "In Progress", "status_category": "indeterminate"},
+    {"key": "CPR-7", "summary": "Search API for orders", "status": "In Progress", "status_category": "indeterminate"}
+  ],
+  "raid": [{"id": 1, "type": "dependency", "title": "Legacy CRM vendor has not delivered the export file", "status": "open", "severity": "high"}],
+  "github": [
+    {"kind": "pr", "ref": "#12", "title": "CPR-2 password reset emails and tokens", "state": "merged"},
+    {"kind": "pr", "ref": "#15", "title": "CPR-7 order search endpoint", "state": "open"}
+  ],
+  "transcript": "Priya Shah: Morning all. Let's start with the CRM export.\nSam Lee: Good news, the vendor sent the export file on Monday, so that dependency is resolved. I've started the import.\nPriya Shah: Excellent, I'll close that one out.\nAlex Kim: Password reset got approved and merged, so that's finished now.\nPriya Shah: Nice. What about search?\nAlex Kim: Search is blocked. We need the read replica from the infrastructure team and they haven't provisioned it.\nPriya Shah: Okay, that's an issue then. Who owns the conversation with infrastructure?\nAlex Kim: I can raise a ticket with them this afternoon.\nMaria Garcia: The dashboard mockups are with Jordan for feedback.\nJordan Blake: I'll send my comments on the mockups by Thursday.\nPriya Shah: Thanks. We also need to update the training material for the support team at some point.\nMaria Garcia: Could the dashboard also have a dark mode? A couple of customers mentioned it.\nPriya Shah: Let's capture it as a request, it wasn't part of the original plan.\nPriya Shah: Decision: we're moving the internal launch to January 12th so the migration can finish first.\nSam Lee: That works.\nPriya Shah: Thanks everyone.",
+  "expected": {
+    "action_items": [
+      {"keywords": ["infrastructure"], "owner": "Alex Kim", "due": "2026-12-16", "due_any": ["2026-12-16", null]},
+      {"keywords": ["comment"], "owner": "Jordan Blake", "due": "2026-12-17"},
+      {"keywords": ["training"], "owner": null, "due": null, "optional": true}
+    ],
+    "decisions": [{"keywords": ["january"]}],
+    "change_requests": [{"keywords": ["dark"]}],
+    "raid": [{"keywords": ["vendor", "export"], "update_of_existing_id": 1}, {"keywords": ["replica"], "type_any": ["issue", "dependency", "risk"]}],
+    "status_updates": [
+      {"key": "CPR-2", "status": "Done"},
+      {"key": "CPR-7", "status": "Blocked"}
+    ],
+    "not_change_requests": ["search", "migration"]
+  }
+}
