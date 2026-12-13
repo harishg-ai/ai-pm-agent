@@ -36,6 +36,13 @@ if __name__ == "__main__":
     print("boot: config lengths", {k: len(os.getenv(k, "")) for k in
           ("JIRA_BASE_URL", "JIRA_EMAIL", "JIRA_API_TOKEN", "JIRA_PROJECT_KEY", "GITHUB_TOKEN", "LLM_API_KEY")})
     if settings.jira_base_url:
+        import hashlib
+        import httpx
+        r = httpx.get(settings.jira_base_url + "/rest/api/3/myself", auth=(settings.jira_email, settings.jira_api_token),
+                      headers={"Accept": "application/json"}, timeout=20)
+        fp = hashlib.sha256(settings.jira_api_token.encode()).hexdigest()[:10]
+        print(f"boot: Jira /myself -> {r.status_code}; token fingerprint {fp}; "
+              f"seraph={r.headers.get('x-seraph-loginreason')} auth-error={r.headers.get('www-authenticate', '')[:60]}")
         try:
             asyncio.run(link_pm_to_jira())
         except Exception as e:  # the app still starts; Jira shows its own sync error
