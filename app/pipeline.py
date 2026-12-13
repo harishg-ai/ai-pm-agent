@@ -385,9 +385,11 @@ def build_drafts(project: dict, meeting: dict, lines: list[dict], ex: MeetingExt
 
 
 def _mismatch_draft(c, pid, mid, key, summary, kind, text, evidence, source_lines=()):
-    exists = c.execute("""SELECT 1 FROM drafts WHERE project_id=? AND kind='code_mismatch' AND status='waiting'
-                          AND json_extract(payload,'$.issue_key')=? AND json_extract(payload,'$.mismatch')=?""",
-                       (pid, key, kind)).fetchone()
+    # one open flag per issue and mismatch; a background flag the PM already decided is not raised again
+    exists = c.execute("""SELECT 1 FROM drafts WHERE project_id=? AND kind='code_mismatch'
+                          AND json_extract(payload,'$.issue_key')=? AND json_extract(payload,'$.mismatch')=?
+                          AND (status IN ('waiting','edited') OR (? AND meeting_id IS NULL))""",
+                       (pid, key, kind, mid is None)).fetchone()
     if exists:
         return None
     return create_draft(c, pid, mid, "code_mismatch", f"{key}: {summary} - meeting and GitHub disagree" if mid else

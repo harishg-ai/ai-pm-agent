@@ -104,6 +104,8 @@ def test_code_mismatch_scan_without_a_meeting(project):
     run("UPDATE jira_cache SET status='To Do', status_category='new' WHERE key='CPR-1'")
     assert pipeline.scan_code_mismatches(project["id"]) == 2
     assert pipeline.scan_code_mismatches(project["id"]) == 0  # no duplicates while one is waiting
+    run("UPDATE drafts SET status='approved' WHERE kind='code_mismatch'")
+    assert pipeline.scan_code_mismatches(project["id"]) == 0  # nor after the PM has decided on them
 
 
 def test_private_meetings_are_never_fetched(project, hub):

@@ -5,6 +5,9 @@ write by hand: minutes and decisions, action items, risk / issue log entries, po
 changes to existing Jira work. The project manager approves, edits or rejects each draft; only then is Jira updated
 and the people affected told. Every draft shows the exact transcript lines behind it.
 
+**Demo (56 s, narrated):** [demo-video/ai-pm-agent-demo-narrated.mp4](demo-video/ai-pm-agent-demo-narrated.mp4)
+(a silent cut is in the same folder). Recorded against live Jira Cloud and GitHub with the free Gemini model.
+
 ```
 meeting source ──MCP──▶ ingest (privacy rules first) ──▶ AI extraction ──▶ code checks ──▶ review queue ──approve──▶ Jira (MCP) + Teams/app notifications
                                    Jira + GitHub (MCP, live sync) ──────────┘                                         └─▶ project record, history, forecast
