@@ -1,0 +1,39 @@
+# Render blueprint for the hosted demo (free tier). Secrets are entered in the Render dashboard, never here.
+# The free tier's disk is wiped on restart; scripts/boot.py recreates the sign-ins and the app re-syncs Jira/GitHub.
+services:
+  - type: web
+    name: ai-pm-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run python -m scripts.boot && uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: LLM_PROVIDER
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_INPUT_PRICE_PER_M
+        value: "0"
+      - key: LLM_OUTPUT_PRICE_PER_M
+        value: "0"
+      - key: JIRA_BASE_URL
+        sync: false
+      - key: JIRA_EMAIL
+        sync: false
+      - key: JIRA_API_TOKEN
+        sync: false
+      - key: JIRA_PROJECT_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: TEST_GITHUB_REPO
+        sync: false

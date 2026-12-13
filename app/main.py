@@ -106,6 +106,11 @@ async def _review_error(_req: Request, e: review.ReviewError):
     return JSONResponse({"detail": str(e)}, status_code=400)
 
 
+@app.get("/api/health")
+def api_health():
+    return {"ok": True}
+
+
 # ---------------------------------------------------------------- auth
 
 @app.post("/api/login")

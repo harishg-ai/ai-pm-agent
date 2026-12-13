@@ -60,7 +60,8 @@ TEAM = [  # name, role, aliases
 ]
 
 
-def seed_local():
+def seed_local(password: str = ""):
+    """password: one shared sign-in password (hosted demo); otherwise a random one per account."""
     init_db()
     creds_file = ROOT / "data" / "seed-credentials.txt"
     lines = []
@@ -68,7 +69,7 @@ def seed_local():
         email = f"{name.split()[0].lower()}@pm-agent.test"
         if one("SELECT 1 FROM users WHERE email=?", email):
             continue
-        pw = secrets.token_urlsafe(9)
+        pw = password or secrets.token_urlsafe(9)
         run("INSERT INTO users(email,name,role,password_hash,aliases) VALUES (?,?,?,?,?)", email, name, role, hash_password(pw), aliases)
         lines.append(f"{role:8} {email:28} {pw}")
     p = one("SELECT id FROM projects WHERE name='Customer Portal'")
@@ -78,10 +79,10 @@ def seed_local():
         (TODAY - timedelta(days=30)).isoformat(), (TODAY + timedelta(days=45)).isoformat())
     for u in [r for r in [one("SELECT id FROM users WHERE email=?", f"{n.split()[0].lower()}@pm-agent.test") for n, role, _ in TEAM if role != "admin"] if r]:
         run("INSERT OR IGNORE INTO project_members(project_id,user_id) VALUES (?,?)", pid, u["id"])
-    if lines:
+    if lines and not password:  # a shared password is set by the operator; nothing to record
         with creds_file.open("a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
-    print(f"local: project {pid}, {len(lines)} new sign-ins written to {creds_file}")
+    print(f"local: project {pid}, {len(lines)} new sign-ins" + ("" if password else f" written to {creds_file}"))
 
 
 async def seed_jira():

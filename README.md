@@ -35,6 +35,11 @@ uv run python -m eval.run_eval     # 3 test meetings with known answers, real AI
 uv run python -m eval.run_eval --replay   # re-score the cached AI output after changing the checks
 ```
 
+Hosted demo: `render.yaml` deploys it to Render's free tier. Set the secrets from `.env` in the Render dashboard,
+plus `DEMO_PASSWORD`, the one sign-in password for every demo account (`priya@pm-agent.test` is the project manager).
+The free disk is wiped on restart, so `scripts/boot.py` recreates the sign-ins and the app re-syncs Jira and GitHub;
+meetings brought in earlier are gone after a restart. The free tier sleeps when idle: the first visit takes ~30 s.
+
 ## Connect each system
 
 All three connectors are MCP servers in `app/mcp_servers/`, started by the app over stdio
