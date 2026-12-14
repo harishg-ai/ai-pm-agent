@@ -37,6 +37,10 @@ class Settings:
     llm_output_price = _f("LLM_OUTPUT_PRICE_PER_M", 0 if _local else 20.0)
 
     # --- Connectors ---
+    # Work tracker: "jira" (Jira Cloud) or "azure-devops" (Azure DevOps Boards). Both serve the same tool contract.
+    tracker = os.getenv("TRACKER", "jira").lower()
+    azdo_org_url = os.getenv("AZDO_ORG_URL", "").rstrip("/")
+    azdo_pat = os.getenv("AZDO_PAT", "")
     jira_base_url = os.getenv("JIRA_BASE_URL", "").rstrip("/")
     jira_email = os.getenv("JIRA_EMAIL", "")
     jira_api_token = os.getenv("JIRA_API_TOKEN", "")

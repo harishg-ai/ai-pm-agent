@@ -490,7 +490,9 @@ ADMIN = require_role("admin")
 @app.get("/api/admin/status")
 async def api_admin_status(user: dict = Depends(ADMIN)):
     status = {}
-    for name, configured in (("jira", bool(settings.jira_base_url and settings.jira_api_token)),
+    tracker_ok = bool(settings.azdo_org_url and settings.azdo_pat) if settings.tracker == "azure-devops" \
+        else bool(settings.jira_base_url and settings.jira_api_token)
+    for name, configured in (("jira", tracker_ok),
                              ("github", bool(settings.github_token)),
                              ("meetings", True)):
         try:
@@ -501,6 +503,7 @@ async def api_admin_status(user: dict = Depends(ADMIN)):
     status["meetings"]["teams_configured"] = bool(settings.ms_tenant_id and settings.ms_client_id and settings.ms_organizer_user_id)
     status["meetings"]["teams_webhook"] = bool(settings.teams_webhook_url)
     status["meetings"]["audio_transcription"] = bool(settings.deepgram_api_key)
+    status["jira"]["tracker"] = settings.tracker
     status["llm"] = {"provider": settings.llm_provider, "model": settings.llm_model}
     status["sync"] = all_("SELECT s.*, p.name FROM sync_state s JOIN projects p ON p.id=s.project_id")
     return status

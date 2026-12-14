@@ -35,7 +35,7 @@ if __name__ == "__main__":
     # lengths only, never values: makes a mis-pasted secret visible in the host's logs
     print("boot: config lengths", {k: len(os.getenv(k, "")) for k in
           ("JIRA_BASE_URL", "JIRA_EMAIL", "JIRA_API_TOKEN", "JIRA_PROJECT_KEY", "GITHUB_TOKEN", "LLM_API_KEY")})
-    if settings.jira_base_url:
+    if settings.tracker == "jira" and settings.jira_base_url:
         import hashlib
         import httpx
         r = httpx.get(settings.jira_base_url + "/rest/api/3/myself", auth=(settings.jira_email, settings.jira_api_token),

@@ -21,13 +21,21 @@ def _server_env(name: str) -> dict[str, str]:
             if k in os.environ}
     s = settings
     extra = {
-        "jira": {"JIRA_BASE_URL": s.jira_base_url, "JIRA_EMAIL": s.jira_email, "JIRA_API_TOKEN": s.jira_api_token},
+        "jira": ({"AZDO_ORG_URL": s.azdo_org_url, "AZDO_PAT": s.azdo_pat} if s.tracker == "azure-devops" else
+                 {"JIRA_BASE_URL": s.jira_base_url, "JIRA_EMAIL": s.jira_email, "JIRA_API_TOKEN": s.jira_api_token}),
         "github": {"GITHUB_TOKEN": s.github_token},
         "meetings": {"UPLOADS_DIR": str(s.uploads_dir), "MS_TENANT_ID": s.ms_tenant_id, "MS_CLIENT_ID": s.ms_client_id,
                      "MS_CLIENT_SECRET": s.ms_client_secret, "MS_ORGANIZER_USER_ID": s.ms_organizer_user_id,
                      "TEAMS_WEBHOOK_URL": s.teams_webhook_url},
     }[name]
     return {**base, **extra}
+
+
+def _module(name: str) -> str:
+    """The "jira" connector is the work tracker; TRACKER=azure-devops serves the same tools from Azure Boards."""
+    if name == "jira" and settings.tracker == "azure-devops":
+        return "azure_devops_server"
+    return f"{name}_server"
 
 
 class _Conn:
@@ -38,7 +46,7 @@ class _Conn:
         self.task = asyncio.create_task(self._run())
 
     async def _run(self):
-        params = StdioServerParameters(command=sys.executable, args=["-m", f"app.mcp_servers.{self.name}_server"],
+        params = StdioServerParameters(command=sys.executable, args=["-m", f"app.mcp_servers.{_module(self.name)}"],
                                        env=_server_env(self.name), cwd=str(ROOT))
         try:
             async with stdio_client(params) as (read, write), ClientSession(read, write) as session:

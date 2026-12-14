@@ -5,7 +5,8 @@ from datetime import datetime, timezone
 from . import mcp_hub
 from .db import all_, dumps, loads, one, run, tx
 
-JIRA_KEY_RE = re.compile(r"\b([A-Z][A-Z0-9]{1,9}-\d+)\b")
+# Jira keys (CPR-12) and Azure Boards mentions (AB#12, the form Azure DevOps uses to link commits and PRs)
+JIRA_KEY_RE = re.compile(r"\b([A-Z][A-Z0-9]{1,9}-\d+|AB#\d+)\b")
 
 
 def jira_keys_in(*texts: str | None) -> list[str]:

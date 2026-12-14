@@ -30,7 +30,7 @@ Open http://localhost:8000 and sign in with one of the accounts in `data/seed-cr
 Tests and the accuracy eval:
 
 ```powershell
-uv run pytest                      # 20 tests, no AI calls, no network (Jira/meetings are faked at the MCP boundary)
+uv run pytest                      # 29 tests, no AI calls, no network (Jira/meetings are faked at the MCP boundary)
 uv run python -m eval.run_eval     # 3 test meetings with known answers, real AI calls (a few cents on Claude, free on Gemini)
 uv run python -m eval.run_eval --replay   # re-score the cached AI output after changing the checks
 ```
@@ -49,6 +49,7 @@ All three connectors are MCP servers in `app/mcp_servers/`, started by the app o
 |---|---|---|
 | AI | `ANTHROPIC_API_KEY` (or `ant auth login`) | Default Claude Opus 5.5 with structured outputs. Any OpenAI-compatible endpoint also works: set `LLM_PROVIDER=openai-compatible`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`. Free option used for testing: Gemini (`https://generativelanguage.googleapis.com/v1beta/openai`, model `gemini-flash-latest`, key from aistudio.google.com). For data that cannot leave the company, point it at a self-hosted endpoint (Ollama, vLLM, ...). |
 | Jira Cloud | `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN` | API token from id.atlassian.com → Security. Free plan is enough. Reads projects, issues, statuses, assignees; writes issues, transitions, comments. |
+| Azure DevOps Boards (instead of Jira) | `TRACKER=azure-devops`, `AZDO_ORG_URL`, `AZDO_PAT` | PAT scopes: Work Items read & write, Project and Team read. Serves the same tools as the Jira connector, so nothing else changes: the project's tracker key is the Azure DevOps project name, work items appear as `AB#123` (the form Azure Boards uses to link commits and PRs), tags stand in for labels, state categories for status categories, and the user's email for the account id. Tested against a faked REST API, not yet against a live organisation. |
 | GitHub | `GITHUB_TOKEN` | Read-only use by the agent (PRs, commits, issues). Work is linked to Jira by the issue key in PR title / branch / commit message. |
 | Teams transcripts | `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_ORGANIZER_USER_ID` | Entra app with application permissions `OnlineMeetings.Read.All`, `OnlineMeetingTranscript.Read.All`, admin consent, and an application access policy granting the app access to the organiser's meetings. |
 | Teams notifications | `TEAMS_WEBHOOK_URL` | A Teams Workflows "post to a channel when a webhook request is received" URL. |
@@ -106,7 +107,7 @@ privacy check, linking, extraction, review, Jira — is the same code path as a 
 | `app/llm.py` | replaceable AI provider, schema validation, retries, cost recording |
 | `app/schemas.py` | the structure the AI must return |
 | `app/alerts.py` | deadline alerts and forecast |
-| `app/mcp_servers/` | Jira, GitHub and meetings MCP servers |
+| `app/mcp_servers/` | Jira, Azure DevOps Boards, GitHub and meetings MCP servers |
 | `app/main.py` | HTTP API, role checks, background jobs |
 | `public/` | the UI (no build step) |
 | `eval/` | test meetings with known answers and the scorer |
