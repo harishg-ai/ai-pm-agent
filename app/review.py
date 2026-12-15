@@ -2,8 +2,8 @@
 
 Nothing is written to Jira or sent to anyone without a recorded approval. Every write is idempotent, so a retry
 after a failure never creates duplicates:
-  * issues the agent creates carry the label pm-agent-d<draftId>; before creating we search for that label
-  * comments carry the marker [pm-agent d<draftId>]; before commenting we look for it
+  * issues the agent creates carry the label pm-agent-d<draft uid>; before creating we search for that label
+  * comments carry the marker [pm-agent d<draft uid>]; before commenting we look for it
   * transitions are skipped when the issue is already in the target status
 """
 from . import connectors, mcp_hub
@@ -132,12 +132,16 @@ async def apply(draft_id: int, user: dict | None, retry: bool = False) -> dict:
 
 # ---------------------------------------------------------------- Jira helpers (idempotent)
 
+def _ref(d: dict):
+    return d["uid"] or d["id"]  # drafts made before uid existed are already in Jira under their id
+
+
 def _label(d: dict) -> str:
-    return f"pm-agent-d{d['id']}"
+    return f"pm-agent-d{_ref(d)}"
 
 
 def _marker(d: dict) -> str:
-    return f"[pm-agent d{d['id']}]"
+    return f"[pm-agent d{_ref(d)}]"
 
 
 def _quote_block(d: dict) -> str:

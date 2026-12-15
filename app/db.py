@@ -74,6 +74,7 @@ CREATE TABLE IF NOT EXISTS transcript_lines (
 
 CREATE TABLE IF NOT EXISTS drafts (
   id INTEGER PRIMARY KEY,
+  uid TEXT,                    -- random; names this draft in Jira, where ids would repeat after a database reset
   project_id INTEGER NOT NULL REFERENCES projects(id),
   meeting_id INTEGER REFERENCES meetings(id),
   kind TEXT NOT NULL,          -- minutes|action_item|raid|change_request|status_change|code_mismatch
@@ -160,6 +161,8 @@ def init_db() -> None:
     with connect() as c:
         c.execute("PRAGMA journal_mode = WAL")
         c.executescript(SCHEMA)
+        if "uid" not in {r["name"] for r in c.execute("PRAGMA table_info(drafts)")}:  # database from before uid
+            c.execute("ALTER TABLE drafts ADD COLUMN uid TEXT")
 
 
 def one(sql: str, *params: Any) -> dict | None:

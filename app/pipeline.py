@@ -11,6 +11,7 @@ process_meeting():     sync Jira + GitHub live, ask the AI for minutes / actions
                          - said "done" but the PR is still open -> flagged
 """
 import re
+import secrets
 import time
 from datetime import date, datetime, timezone
 
@@ -257,9 +258,9 @@ DONE_WORDS = re.compile(r"\b(done|finished|complete|completed|merged|shipped|liv
 
 def create_draft(c, project_id: int, meeting_id: int | None, kind: str, title: str, payload: dict, *,
                  confidence: float | None = None, needs_decision: bool = False, source_lines=(), evidence=(), warnings=()):
-    cur = c.execute("""INSERT INTO drafts(project_id,meeting_id,kind,title,payload,original,confidence,needs_decision,
-                                         source_lines,evidence,warnings) VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
-                    (project_id, meeting_id, kind, title[:300], dumps(payload), dumps(payload), confidence,
+    cur = c.execute("""INSERT INTO drafts(uid,project_id,meeting_id,kind,title,payload,original,confidence,needs_decision,
+                                         source_lines,evidence,warnings) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (secrets.token_hex(8), project_id, meeting_id, kind, title[:300], dumps(payload), dumps(payload), confidence,
                      int(needs_decision), dumps(list(source_lines)), dumps(list(evidence)), dumps(list(warnings))))
     c.execute("INSERT INTO history(draft_id,action,original,final,note) VALUES (?,?,?,?,?)",
               (cur.lastrowid, "created", dumps(payload), dumps(payload), "proposed by agent"))
